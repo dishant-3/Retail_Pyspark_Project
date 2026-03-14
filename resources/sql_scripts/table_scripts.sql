@@ -1,3 +1,8 @@
+use mk_de_project;
+truncate customers_data_mart;
+truncate product_staging_table;
+truncate sales_team_data_mart;
+
 CREATE TABLE product_staging_table (
     id INT AUTO_INCREMENT PRIMARY KEY,
     file_name VARCHAR(255),
@@ -138,12 +143,13 @@ VALUES ('youtube-project-testing', 'active', NOW(), NOW());
 
 
 --Data Mart customer
+-- DA:Changed Data type from date to varchar(10)
 CREATE TABLE customers_data_mart (
     customer_id INT ,
     full_name VARCHAR(100),
     address VARCHAR(200),
     phone_number VARCHAR(20),
-    sales_date_month DATE,
+    sales_date_month VARCHAR(10),
     total_sales DECIMAL(10, 2)
 );
 

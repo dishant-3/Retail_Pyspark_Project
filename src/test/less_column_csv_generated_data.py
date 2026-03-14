@@ -20,7 +20,7 @@ sales_persons = {
     123: [7, 8, 9]
 }
 
-file_location = "C:\\Users\\nikita\\Documents\\data_engineering\\spark_data"
+file_location = "E:\\Dishant_DE_Study\\MK_Project_files\\sales_data_to_s3\\"
 
 if not os.path.exists(file_location):
     os.makedirs(file_location)

@@ -1,7 +1,7 @@
 from pyspark.sql.functions import *
 from src.main.utility.logging_config import *
 #enriching the data from different table
-def dimesions_table_join(final_df_to_process,
+def dimensions_table_join(final_df_to_process,
                          customer_table_df,store_table_df,sales_team_table_df):
 
     #step 1 where i am adding customer table
@@ -12,13 +12,19 @@ def dimesions_table_join(final_df_to_process,
 
     #But i do not need all the columns so dropping it
     #save the result into s3_customer_df_join
+
+    #  DA: drop function will not work for removing the columns on which we are applying joins
     logger.info("Joining the final_df_to_process with customer_table_df ")
     s3_customer_df_join = final_df_to_process.alias("s3_data") \
         .join(customer_table_df.alias("ct"),
               col("s3_data.customer_id") == col("ct.customer_id"),"inner") \
         .drop("product_name","price","quantity","additional_column",
               "s3_data.customer_id","customer_joining_date")
-
+    # s3_customer_df_join = final_df_to_process.alias("s3_data") \
+    #     .join(customer_table_df.alias("ct"),
+    #           col("s3_data.customer_id") == col("ct.customer_id"), "inner") \
+    #     .select("ct.customer_id","ct.first_name","ct.last_name","ct.address",
+    #             "ct.pincode","ct.phone_number")
     s3_customer_df_join.printSchema()
 
     #step 2 where i am adding store table details
@@ -33,7 +39,10 @@ def dimesions_table_join(final_df_to_process,
                              store_table_df["id"]==s3_customer_df_join["store_id"],
                              "inner")\
                         .drop("id","store_pincode","store_opening_date","reviews")
-
+    # s3_customer_store_df_join= s3_customer_df_join.join(store_table_df,
+    #                          store_table_df["id"]==s3_customer_df_join["store_id"],
+    #                          "inner")\
+    #                     .select("store_id","address","store_manager_name")
     #step 3 where i am adding sales team table details
     # s3_customer_store_df_join.join(sales_team_table_df,
     #                          sales_team_table_df["id"]==s3_customer_store_df_join["sales_person_id"],

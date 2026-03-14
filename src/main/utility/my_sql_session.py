@@ -1,13 +1,22 @@
 import mysql.connector
+import platform
 
 def get_mysql_connection():
     connection = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="password",
-        database="manish"
+        password="Pune@2026",
+        database="mk_de_project"
     )
     return connection
+
+# print(platform.architecture())
+# try:
+#     conn = mysql.connector.connect(host="localhost", user="root", password="Pune@2026", database="mk_de_project")
+#     print("Connection successful!")
+#     conn.close()
+# except Exception as e:
+#     print(f"Connection failed: {e}")
 
 
 
